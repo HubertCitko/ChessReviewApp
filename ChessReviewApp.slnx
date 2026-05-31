@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="chessreviewapp.client/chessreviewapp.client.esproj">
+    <Build />
+    <Deploy />
+  </Project>
+  <Project Path="ChessReviewApp.Server/ChessReviewApp.Server.csproj" />
+</Solution>

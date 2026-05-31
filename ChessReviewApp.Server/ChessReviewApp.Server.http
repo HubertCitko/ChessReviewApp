@@ -1,0 +1,6 @@
+@ChessReviewApp.Server_HostAddress = http://localhost:5082
+
+GET {{ChessReviewApp.Server_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
