@@ -8,4 +8,10 @@
     <!-- Folder where production build objects will be placed -->
     <BuildOutputFolder>$(MSBuildProjectDirectory)\dist</BuildOutputFolder>
   </PropertyGroup>
+  <ItemGroup>
+    <Folder Include="src\components\Home\" />
+    <Folder Include="src\components\Match\" />
+    <Folder Include="src\config\" />
+    <Folder Include="src\adapters\" />
+  </ItemGroup>
 </Project>

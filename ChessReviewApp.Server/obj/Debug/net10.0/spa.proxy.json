@@ -1,8 +1,8 @@
 {
 "SpaProxyServer": {
-"ServerUrl": "https://localhost:54742",
+"ServerUrl": "",
 "RedirectUrl": "",
-"LaunchCommand": "npm run dev",
+"LaunchCommand": "",
 "WorkingDirectory": "C:\\Users\\Hubert\\source\\repos\\ChessReviewApp\\ChessReviewApp.Server\\..\\chessreviewapp.client",
 "MaxTimeoutInSeconds": "120",
 "KeepRunning": "false"

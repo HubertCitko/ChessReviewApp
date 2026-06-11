@@ -1,12 +1,411 @@
 {
   "Version": 1,
   "WorkspaceRootPath": "C:\\Users\\Hubert\\source\\repos\\ChessReviewApp\\",
-  "Documents": [],
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{4C4F9AD1-6363-AA38-69B4-BB67198AD954}|chessreviewapp.client\\chessreviewapp.client.esproj|c:\\users\\hubert\\source\\repos\\chessreviewapp\\chessreviewapp.client\\src\\hooks\\usematchanalysis.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{4C4F9AD1-6363-AA38-69B4-BB67198AD954}|chessreviewapp.client\\chessreviewapp.client.esproj|solutionrelative:chessreviewapp.client\\src\\hooks\\usematchanalysis.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4C4F9AD1-6363-AA38-69B4-BB67198AD954}|chessreviewapp.client\\chessreviewapp.client.esproj|c:\\users\\hubert\\source\\repos\\chessreviewapp\\chessreviewapp.client\\src\\matchviewold.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{4C4F9AD1-6363-AA38-69B4-BB67198AD954}|chessreviewapp.client\\chessreviewapp.client.esproj|solutionrelative:chessreviewapp.client\\src\\matchviewold.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4C4F9AD1-6363-AA38-69B4-BB67198AD954}|chessreviewapp.client\\chessreviewapp.client.esproj|c:\\users\\hubert\\source\\repos\\chessreviewapp\\chessreviewapp.client\\src\\pages\\matchview.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{4C4F9AD1-6363-AA38-69B4-BB67198AD954}|chessreviewapp.client\\chessreviewapp.client.esproj|solutionrelative:chessreviewapp.client\\src\\pages\\matchview.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4C4F9AD1-6363-AA38-69B4-BB67198AD954}|chessreviewapp.client\\chessreviewapp.client.esproj|c:\\users\\hubert\\source\\repos\\chessreviewapp\\chessreviewapp.client\\src\\components\\match\\playercard.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{4C4F9AD1-6363-AA38-69B4-BB67198AD954}|chessreviewapp.client\\chessreviewapp.client.esproj|solutionrelative:chessreviewapp.client\\src\\components\\match\\playercard.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4C4F9AD1-6363-AA38-69B4-BB67198AD954}|chessreviewapp.client\\chessreviewapp.client.esproj|c:\\users\\hubert\\source\\repos\\chessreviewapp\\chessreviewapp.client\\src\\components\\match\\playermetriccard.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{4C4F9AD1-6363-AA38-69B4-BB67198AD954}|chessreviewapp.client\\chessreviewapp.client.esproj|solutionrelative:chessreviewapp.client\\src\\components\\match\\playermetriccard.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AA1B18AD-EF04-D05C-B4AB-597A2400E393}|ChessReviewApp.Server\\ChessReviewApp.Server.csproj|c:\\users\\hubert\\source\\repos\\chessreviewapp\\chessreviewapp.server\\models\\analysisresultdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AA1B18AD-EF04-D05C-B4AB-597A2400E393}|ChessReviewApp.Server\\ChessReviewApp.Server.csproj|solutionrelative:chessreviewapp.server\\models\\analysisresultdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AA1B18AD-EF04-D05C-B4AB-597A2400E393}|ChessReviewApp.Server\\ChessReviewApp.Server.csproj|c:\\users\\hubert\\source\\repos\\chessreviewapp\\chessreviewapp.server\\models\\analysisrequestdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AA1B18AD-EF04-D05C-B4AB-597A2400E393}|ChessReviewApp.Server\\ChessReviewApp.Server.csproj|solutionrelative:chessreviewapp.server\\models\\analysisrequestdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4C4F9AD1-6363-AA38-69B4-BB67198AD954}|chessreviewapp.client\\chessreviewapp.client.esproj|c:\\users\\hubert\\source\\repos\\chessreviewapp\\chessreviewapp.client\\src\\components\\home\\gamerow.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{4C4F9AD1-6363-AA38-69B4-BB67198AD954}|chessreviewapp.client\\chessreviewapp.client.esproj|solutionrelative:chessreviewapp.client\\src\\components\\home\\gamerow.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4C4F9AD1-6363-AA38-69B4-BB67198AD954}|chessreviewapp.client\\chessreviewapp.client.esproj|c:\\users\\hubert\\source\\repos\\chessreviewapp\\chessreviewapp.client\\src\\components\\match\\moverows.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{4C4F9AD1-6363-AA38-69B4-BB67198AD954}|chessreviewapp.client\\chessreviewapp.client.esproj|solutionrelative:chessreviewapp.client\\src\\components\\match\\moverows.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AA1B18AD-EF04-D05C-B4AB-597A2400E393}|ChessReviewApp.Server\\ChessReviewApp.Server.csproj|c:\\users\\hubert\\source\\repos\\chessreviewapp\\chessreviewapp.server\\models\\enginemove.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AA1B18AD-EF04-D05C-B4AB-597A2400E393}|ChessReviewApp.Server\\ChessReviewApp.Server.csproj|solutionrelative:chessreviewapp.server\\models\\enginemove.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4C4F9AD1-6363-AA38-69B4-BB67198AD954}|chessreviewapp.client\\chessreviewapp.client.esproj|c:\\users\\hubert\\source\\repos\\chessreviewapp\\chessreviewapp.client\\src\\components\\match\\evaluationbar.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{4C4F9AD1-6363-AA38-69B4-BB67198AD954}|chessreviewapp.client\\chessreviewapp.client.esproj|solutionrelative:chessreviewapp.client\\src\\components\\match\\evaluationbar.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4C4F9AD1-6363-AA38-69B4-BB67198AD954}|chessreviewapp.client\\chessreviewapp.client.esproj|c:\\users\\hubert\\source\\repos\\chessreviewapp\\chessreviewapp.client\\src\\components\\match\\loadingmoves.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{4C4F9AD1-6363-AA38-69B4-BB67198AD954}|chessreviewapp.client\\chessreviewapp.client.esproj|solutionrelative:chessreviewapp.client\\src\\components\\match\\loadingmoves.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4C4F9AD1-6363-AA38-69B4-BB67198AD954}|chessreviewapp.client\\chessreviewapp.client.esproj|c:\\users\\hubert\\source\\repos\\chessreviewapp\\chessreviewapp.client\\src\\components\\match\\moveicon.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{4C4F9AD1-6363-AA38-69B4-BB67198AD954}|chessreviewapp.client\\chessreviewapp.client.esproj|solutionrelative:chessreviewapp.client\\src\\components\\match\\moveicon.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4C4F9AD1-6363-AA38-69B4-BB67198AD954}|chessreviewapp.client\\chessreviewapp.client.esproj|c:\\users\\hubert\\source\\repos\\chessreviewapp\\chessreviewapp.client\\src\\hooks\\useplayerprofiles.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{4C4F9AD1-6363-AA38-69B4-BB67198AD954}|chessreviewapp.client\\chessreviewapp.client.esproj|solutionrelative:chessreviewapp.client\\src\\hooks\\useplayerprofiles.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4C4F9AD1-6363-AA38-69B4-BB67198AD954}|chessreviewapp.client\\chessreviewapp.client.esproj|c:\\users\\hubert\\source\\repos\\chessreviewapp\\chessreviewapp.client\\src\\app.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{4C4F9AD1-6363-AA38-69B4-BB67198AD954}|chessreviewapp.client\\chessreviewapp.client.esproj|solutionrelative:chessreviewapp.client\\src\\app.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4C4F9AD1-6363-AA38-69B4-BB67198AD954}|chessreviewapp.client\\chessreviewapp.client.esproj|c:\\users\\hubert\\source\\repos\\chessreviewapp\\chessreviewapp.client\\src\\pages\\home.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{4C4F9AD1-6363-AA38-69B4-BB67198AD954}|chessreviewapp.client\\chessreviewapp.client.esproj|solutionrelative:chessreviewapp.client\\src\\pages\\home.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4C4F9AD1-6363-AA38-69B4-BB67198AD954}|chessreviewapp.client\\chessreviewapp.client.esproj|c:\\users\\hubert\\source\\repos\\chessreviewapp\\chessreviewapp.client\\src\\main.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{4C4F9AD1-6363-AA38-69B4-BB67198AD954}|chessreviewapp.client\\chessreviewapp.client.esproj|solutionrelative:chessreviewapp.client\\src\\main.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4C4F9AD1-6363-AA38-69B4-BB67198AD954}|chessreviewapp.client\\chessreviewapp.client.esproj|c:\\users\\hubert\\source\\repos\\chessreviewapp\\chessreviewapp.client\\src\\components\\match\\matchchart.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{4C4F9AD1-6363-AA38-69B4-BB67198AD954}|chessreviewapp.client\\chessreviewapp.client.esproj|solutionrelative:chessreviewapp.client\\src\\components\\match\\matchchart.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{AA1B18AD-EF04-D05C-B4AB-597A2400E393}|ChessReviewApp.Server\\ChessReviewApp.Server.csproj|c:\\users\\hubert\\source\\repos\\chessreviewapp\\chessreviewapp.server\\services\\gameanalysisservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{AA1B18AD-EF04-D05C-B4AB-597A2400E393}|ChessReviewApp.Server\\ChessReviewApp.Server.csproj|solutionrelative:chessreviewapp.server\\services\\gameanalysisservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4C4F9AD1-6363-AA38-69B4-BB67198AD954}|chessreviewapp.client\\chessreviewapp.client.esproj|c:\\users\\hubert\\source\\repos\\chessreviewapp\\chessreviewapp.client\\src\\utils\\pgnparser.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{4C4F9AD1-6363-AA38-69B4-BB67198AD954}|chessreviewapp.client\\chessreviewapp.client.esproj|solutionrelative:chessreviewapp.client\\src\\utils\\pgnparser.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4C4F9AD1-6363-AA38-69B4-BB67198AD954}|chessreviewapp.client\\chessreviewapp.client.esproj|c:\\users\\hubert\\source\\repos\\chessreviewapp\\chessreviewapp.client\\src\\hooks\\usechessgames.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{4C4F9AD1-6363-AA38-69B4-BB67198AD954}|chessreviewapp.client\\chessreviewapp.client.esproj|solutionrelative:chessreviewapp.client\\src\\hooks\\usechessgames.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4C4F9AD1-6363-AA38-69B4-BB67198AD954}|chessreviewapp.client\\chessreviewapp.client.esproj|c:\\users\\hubert\\source\\repos\\chessreviewapp\\chessreviewapp.client\\src\\components\\home\\statspanel.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{4C4F9AD1-6363-AA38-69B4-BB67198AD954}|chessreviewapp.client\\chessreviewapp.client.esproj|solutionrelative:chessreviewapp.client\\src\\components\\home\\statspanel.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    }
+  ],
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
       "VerticalTabListWidth": 256,
-      "DocumentGroups": []
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 3,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "EngineMove.cs",
+              "DocumentMoniker": "C:\\Users\\Hubert\\source\\repos\\ChessReviewApp\\ChessReviewApp.Server\\Models\\EngineMove.cs",
+              "RelativeDocumentMoniker": "ChessReviewApp.Server\\Models\\EngineMove.cs",
+              "ToolTip": "C:\\Users\\Hubert\\source\\repos\\ChessReviewApp\\ChessReviewApp.Server\\Models\\EngineMove.cs",
+              "RelativeToolTip": "ChessReviewApp.Server\\Models\\EngineMove.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-11T14:33:40.296Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "AnalysisRequestDto.cs",
+              "DocumentMoniker": "C:\\Users\\Hubert\\source\\repos\\ChessReviewApp\\ChessReviewApp.Server\\Models\\AnalysisRequestDto.cs",
+              "RelativeDocumentMoniker": "ChessReviewApp.Server\\Models\\AnalysisRequestDto.cs",
+              "ToolTip": "C:\\Users\\Hubert\\source\\repos\\ChessReviewApp\\ChessReviewApp.Server\\Models\\AnalysisRequestDto.cs",
+              "RelativeToolTip": "ChessReviewApp.Server\\Models\\AnalysisRequestDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-11T14:33:38.931Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "AnalysisResultDto.cs",
+              "DocumentMoniker": "C:\\Users\\Hubert\\source\\repos\\ChessReviewApp\\ChessReviewApp.Server\\Models\\AnalysisResultDto.cs",
+              "RelativeDocumentMoniker": "ChessReviewApp.Server\\Models\\AnalysisResultDto.cs",
+              "ToolTip": "C:\\Users\\Hubert\\source\\repos\\ChessReviewApp\\ChessReviewApp.Server\\Models\\AnalysisResultDto.cs",
+              "RelativeToolTip": "ChessReviewApp.Server\\Models\\AnalysisResultDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-11T14:33:33.101Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "useMatchAnalysis.js",
+              "DocumentMoniker": "C:\\Users\\Hubert\\source\\repos\\ChessReviewApp\\chessreviewapp.client\\src\\hooks\\useMatchAnalysis.js",
+              "RelativeDocumentMoniker": "chessreviewapp.client\\src\\hooks\\useMatchAnalysis.js",
+              "ToolTip": "C:\\Users\\Hubert\\source\\repos\\ChessReviewApp\\chessreviewapp.client\\src\\hooks\\useMatchAnalysis.js",
+              "RelativeToolTip": "chessreviewapp.client\\src\\hooks\\useMatchAnalysis.js",
+              "ViewState": "AgIAAEgAAAAAAAAAAAAAAGcAAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-06-04T16:48:21.341Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "usePlayerProfiles.js",
+              "DocumentMoniker": "C:\\Users\\Hubert\\source\\repos\\ChessReviewApp\\chessreviewapp.client\\src\\hooks\\usePlayerProfiles.js",
+              "RelativeDocumentMoniker": "chessreviewapp.client\\src\\hooks\\usePlayerProfiles.js",
+              "ToolTip": "C:\\Users\\Hubert\\source\\repos\\ChessReviewApp\\chessreviewapp.client\\src\\hooks\\usePlayerProfiles.js",
+              "RelativeToolTip": "chessreviewapp.client\\src\\hooks\\usePlayerProfiles.js",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABoAAABtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-06-04T18:51:38.675Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "PlayerMetricCard.jsx",
+              "DocumentMoniker": "C:\\Users\\Hubert\\source\\repos\\ChessReviewApp\\chessreviewapp.client\\src\\components\\Match\\PlayerMetricCard.jsx",
+              "RelativeDocumentMoniker": "chessreviewapp.client\\src\\components\\Match\\PlayerMetricCard.jsx",
+              "ToolTip": "C:\\Users\\Hubert\\source\\repos\\ChessReviewApp\\chessreviewapp.client\\src\\components\\Match\\PlayerMetricCard.jsx",
+              "RelativeToolTip": "chessreviewapp.client\\src\\components\\Match\\PlayerMetricCard.jsx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
+              "WhenOpened": "2026-06-11T13:56:09.784Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "MoveRows.jsx",
+              "DocumentMoniker": "C:\\Users\\Hubert\\source\\repos\\ChessReviewApp\\chessreviewapp.client\\src\\components\\Match\\MoveRows.jsx",
+              "RelativeDocumentMoniker": "chessreviewapp.client\\src\\components\\Match\\MoveRows.jsx",
+              "ToolTip": "C:\\Users\\Hubert\\source\\repos\\ChessReviewApp\\chessreviewapp.client\\src\\components\\Match\\MoveRows.jsx",
+              "RelativeToolTip": "chessreviewapp.client\\src\\components\\Match\\MoveRows.jsx",
+              "ViewState": "AgIAABIAAAAAAAAAAAAAABEAAABuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
+              "WhenOpened": "2026-06-11T13:42:51.493Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "main.jsx",
+              "DocumentMoniker": "C:\\Users\\Hubert\\source\\repos\\ChessReviewApp\\chessreviewapp.client\\src\\main.jsx",
+              "RelativeDocumentMoniker": "chessreviewapp.client\\src\\main.jsx",
+              "ToolTip": "C:\\Users\\Hubert\\source\\repos\\ChessReviewApp\\chessreviewapp.client\\src\\main.jsx",
+              "RelativeToolTip": "chessreviewapp.client\\src\\main.jsx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
+              "WhenOpened": "2026-06-05T17:23:32.929Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "LoadingMoves.jsx",
+              "DocumentMoniker": "C:\\Users\\Hubert\\source\\repos\\ChessReviewApp\\chessreviewapp.client\\src\\components\\Match\\LoadingMoves.jsx",
+              "RelativeDocumentMoniker": "chessreviewapp.client\\src\\components\\Match\\LoadingMoves.jsx",
+              "ToolTip": "C:\\Users\\Hubert\\source\\repos\\ChessReviewApp\\chessreviewapp.client\\src\\components\\Match\\LoadingMoves.jsx",
+              "RelativeToolTip": "chessreviewapp.client\\src\\components\\Match\\LoadingMoves.jsx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
+              "WhenOpened": "2026-06-11T12:58:51.383Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "EvaluationBar.jsx",
+              "DocumentMoniker": "C:\\Users\\Hubert\\source\\repos\\ChessReviewApp\\chessreviewapp.client\\src\\components\\Match\\EvaluationBar.jsx",
+              "RelativeDocumentMoniker": "chessreviewapp.client\\src\\components\\Match\\EvaluationBar.jsx",
+              "ToolTip": "C:\\Users\\Hubert\\source\\repos\\ChessReviewApp\\chessreviewapp.client\\src\\components\\Match\\EvaluationBar.jsx",
+              "RelativeToolTip": "chessreviewapp.client\\src\\components\\Match\\EvaluationBar.jsx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
+              "WhenOpened": "2026-06-05T11:03:09.602Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "MoveIcon.jsx",
+              "DocumentMoniker": "C:\\Users\\Hubert\\source\\repos\\ChessReviewApp\\chessreviewapp.client\\src\\components\\Match\\MoveIcon.jsx",
+              "RelativeDocumentMoniker": "chessreviewapp.client\\src\\components\\Match\\MoveIcon.jsx",
+              "ToolTip": "C:\\Users\\Hubert\\source\\repos\\ChessReviewApp\\chessreviewapp.client\\src\\components\\Match\\MoveIcon.jsx",
+              "RelativeToolTip": "chessreviewapp.client\\src\\components\\Match\\MoveIcon.jsx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
+              "WhenOpened": "2026-06-05T13:33:09.24Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "MatchView.jsx",
+              "DocumentMoniker": "C:\\Users\\Hubert\\source\\repos\\ChessReviewApp\\chessreviewapp.client\\src\\pages\\MatchView.jsx",
+              "RelativeDocumentMoniker": "chessreviewapp.client\\src\\pages\\MatchView.jsx",
+              "ToolTip": "C:\\Users\\Hubert\\source\\repos\\ChessReviewApp\\chessreviewapp.client\\src\\pages\\MatchView.jsx",
+              "RelativeToolTip": "chessreviewapp.client\\src\\pages\\MatchView.jsx",
+              "ViewState": "AgIAALgAAAAAAAAAAAAqwNEAAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
+              "WhenOpened": "2026-06-05T13:09:18.982Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "PlayerCard.jsx",
+              "DocumentMoniker": "C:\\Users\\Hubert\\source\\repos\\ChessReviewApp\\chessreviewapp.client\\src\\components\\Match\\PlayerCard.jsx",
+              "RelativeDocumentMoniker": "chessreviewapp.client\\src\\components\\Match\\PlayerCard.jsx",
+              "ToolTip": "C:\\Users\\Hubert\\source\\repos\\ChessReviewApp\\chessreviewapp.client\\src\\components\\Match\\PlayerCard.jsx",
+              "RelativeToolTip": "chessreviewapp.client\\src\\components\\Match\\PlayerCard.jsx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
+              "WhenOpened": "2026-06-05T13:08:34.221Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "MatchChart.jsx",
+              "DocumentMoniker": "C:\\Users\\Hubert\\source\\repos\\ChessReviewApp\\chessreviewapp.client\\src\\components\\Match\\MatchChart.jsx",
+              "RelativeDocumentMoniker": "chessreviewapp.client\\src\\components\\Match\\MatchChart.jsx",
+              "ToolTip": "C:\\Users\\Hubert\\source\\repos\\ChessReviewApp\\chessreviewapp.client\\src\\components\\Match\\MatchChart.jsx",
+              "RelativeToolTip": "chessreviewapp.client\\src\\components\\Match\\MatchChart.jsx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
+              "WhenOpened": "2026-06-05T13:06:41.025Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "pgnParser.js",
+              "DocumentMoniker": "C:\\Users\\Hubert\\source\\repos\\ChessReviewApp\\chessreviewapp.client\\src\\utils\\pgnParser.js",
+              "RelativeDocumentMoniker": "chessreviewapp.client\\src\\utils\\pgnParser.js",
+              "ToolTip": "C:\\Users\\Hubert\\source\\repos\\ChessReviewApp\\chessreviewapp.client\\src\\utils\\pgnParser.js",
+              "RelativeToolTip": "chessreviewapp.client\\src\\utils\\pgnParser.js",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAAABMAAAAiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-06-04T13:08:51.062Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "GameAnalysisService.cs",
+              "DocumentMoniker": "C:\\Users\\Hubert\\source\\repos\\ChessReviewApp\\ChessReviewApp.Server\\Services\\GameAnalysisService.cs",
+              "RelativeDocumentMoniker": "ChessReviewApp.Server\\Services\\GameAnalysisService.cs",
+              "ToolTip": "C:\\Users\\Hubert\\source\\repos\\ChessReviewApp\\ChessReviewApp.Server\\Services\\GameAnalysisService.cs",
+              "RelativeToolTip": "ChessReviewApp.Server\\Services\\GameAnalysisService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAMwAAAAPAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-04T11:58:21.574Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "GameRow.jsx",
+              "DocumentMoniker": "C:\\Users\\Hubert\\source\\repos\\ChessReviewApp\\chessreviewapp.client\\src\\components\\Home\\GameRow.jsx",
+              "RelativeDocumentMoniker": "chessreviewapp.client\\src\\components\\Home\\GameRow.jsx",
+              "ToolTip": "C:\\Users\\Hubert\\source\\repos\\ChessReviewApp\\chessreviewapp.client\\src\\components\\Home\\GameRow.jsx",
+              "RelativeToolTip": "chessreviewapp.client\\src\\components\\Home\\GameRow.jsx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACYAAAAmAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
+              "WhenOpened": "2026-06-04T11:38:57.445Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "StatsPanel.jsx",
+              "DocumentMoniker": "C:\\Users\\Hubert\\source\\repos\\ChessReviewApp\\chessreviewapp.client\\src\\components\\Home\\StatsPanel.jsx",
+              "RelativeDocumentMoniker": "chessreviewapp.client\\src\\components\\Home\\StatsPanel.jsx",
+              "ToolTip": "C:\\Users\\Hubert\\source\\repos\\ChessReviewApp\\chessreviewapp.client\\src\\components\\Home\\StatsPanel.jsx",
+              "RelativeToolTip": "chessreviewapp.client\\src\\components\\Home\\StatsPanel.jsx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABsAAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
+              "WhenOpened": "2026-06-04T11:37:22.225Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "useChessGames.js",
+              "DocumentMoniker": "C:\\Users\\Hubert\\source\\repos\\ChessReviewApp\\chessreviewapp.client\\src\\hooks\\useChessGames.js",
+              "RelativeDocumentMoniker": "chessreviewapp.client\\src\\hooks\\useChessGames.js",
+              "ToolTip": "C:\\Users\\Hubert\\source\\repos\\ChessReviewApp\\chessreviewapp.client\\src\\hooks\\useChessGames.js",
+              "RelativeToolTip": "chessreviewapp.client\\src\\hooks\\useChessGames.js",
+              "ViewState": "AgIAABgAAAAAAAAAAAAAADEAAAAiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-06-04T10:34:00.315Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "Home.jsx",
+              "DocumentMoniker": "C:\\Users\\Hubert\\source\\repos\\ChessReviewApp\\chessreviewapp.client\\src\\pages\\Home.jsx",
+              "RelativeDocumentMoniker": "chessreviewapp.client\\src\\pages\\Home.jsx",
+              "ToolTip": "C:\\Users\\Hubert\\source\\repos\\ChessReviewApp\\chessreviewapp.client\\src\\pages\\Home.jsx",
+              "RelativeToolTip": "chessreviewapp.client\\src\\pages\\Home.jsx",
+              "ViewState": "AgIAADIAAAAAAAAAAAAQwBQAAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
+              "WhenOpened": "2026-06-04T10:09:19.633Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "App.jsx",
+              "DocumentMoniker": "C:\\Users\\Hubert\\source\\repos\\ChessReviewApp\\chessreviewapp.client\\src\\App.jsx",
+              "RelativeDocumentMoniker": "chessreviewapp.client\\src\\App.jsx",
+              "ToolTip": "C:\\Users\\Hubert\\source\\repos\\ChessReviewApp\\chessreviewapp.client\\src\\App.jsx",
+              "RelativeToolTip": "chessreviewapp.client\\src\\App.jsx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
+              "WhenOpened": "2026-05-31T13:41:20.205Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "FloatingWindowState": {
+        "Id": "92ba2197-d4ff-4c57-b5e7-5a90f59f2940",
+        "Display": 1,
+        "X": -5,
+        "Y": 65,
+        "Width": 939,
+        "Height": 1020,
+        "WindowState": 0
+      },
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "MatchViewOld.jsx",
+              "DocumentMoniker": "C:\\Users\\Hubert\\source\\repos\\ChessReviewApp\\chessreviewapp.client\\src\\MatchViewOld.jsx",
+              "RelativeDocumentMoniker": "chessreviewapp.client\\src\\MatchViewOld.jsx",
+              "ToolTip": "C:\\Users\\Hubert\\source\\repos\\ChessReviewApp\\chessreviewapp.client\\src\\MatchViewOld.jsx",
+              "RelativeToolTip": "chessreviewapp.client\\src\\MatchViewOld.jsx",
+              "ViewState": "AgIAACsAAAAAAAAAAAAUwEMAAAALAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
+              "WhenOpened": "2026-06-05T13:18:43.732Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
     }
   ]
 }
