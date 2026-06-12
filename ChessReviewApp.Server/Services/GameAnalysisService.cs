@@ -28,6 +28,8 @@ namespace ChessReviewApp.Server.Services
         public async Task<AnalysisResultDto> AnalyzeGameAsync(MoveData[] movesData, string analysisId, int whiteElo, int blackElo)
         {
             string[] uciMoves = movesData.Select(m => m.Uci).ToArray();
+            string[] openingMoves = movesData.Select(m => m.Opening).ToArray();
+
             List<MoveEvaluationDto> classifiedMoves = new List<MoveEvaluationDto>();
 
             double whiteAccuracySum = 0; int whiteMovesCount = 0;
@@ -111,20 +113,27 @@ namespace ChessReviewApp.Server.Services
                         string classification;
                         double moveAccuracy;
 
+                        string openingName = "N/A";
+                        if (openingMoves[i] != null)
+                            openingName = openingMoves[i];
                         if (movesData[i].IsForced)
                         {
                             classification = "Forced";
                             moveAccuracy = 100.0;
                         }
+                        else if (openingName != "N/A")
+                        {
+                            classification = "Book";
+                            moveAccuracy = 100.0;
+                        }
                         else
                         {
-                            classification = ClassifyMove(diffBest, diffSecondBestGap, bestWinRate, currentWinRate, movesData[i].IsCapture);
+                            classification = Classify(diffBest, diffSecondBestGap, movesData[i].IsCapture, i,classifiedMoves,bestWinRate,currentWinRate);
                             moveAccuracy = 100.0 * Math.Exp(-_accuracyPenaltyFactor * diffBest);
                         }
 
                         moveAccuracy = Math.Clamp(moveAccuracy, 0.0, 100.0);
-
-                        // Accumulate accuracy for white and black moves
+                        // General evaluation
                         bool isWhiteMove = (i % 2 == 0);
                         int absoluteEvaluation = isWhiteMove ? movesScore : -movesScore;
                         if (isWhiteMove)
@@ -143,6 +152,7 @@ namespace ChessReviewApp.Server.Services
                             MoveUci = uciMoves[i],
                             BestMove = bestMoveUci,
                             Classification = classification,
+                            OpeningName = openingName,
                             WinRate = currentWinRate,
                             BestMoveWinRate = bestWinRate,
                             WinRateDifference = bestWinRate - currentWinRate,
@@ -184,14 +194,33 @@ namespace ChessReviewApp.Server.Services
             }
 
         }
-        private string ClassifyMove(double wpDrop, double secondBestGap, double bestWinRate, double currentWinRate, bool isCapture)
+        private string Classify(double wpDrop, double secondBestGap, bool isCapture, int index, List<MoveEvaluationDto> previousMoves, double bestWinRate, double currentWinRate)
         {
-            if (bestWinRate > 70.0 && currentWinRate <= 55.0) return "Miss";
+            bool isCatastrophicBlunder = (wpDrop >= 0.25 && currentWinRate <= 25.0);
+
+            if (wpDrop >= 0.10 && !isCatastrophicBlunder)
+            {
+                if (bestWinRate > 65.0 && currentWinRate <= 55.0)
+                    return "Miss";
+                bool opponentRecentlyBlundered = false;
+
+                if (index >= 1 && (previousMoves[index - 1].Classification == "Blunder"))
+                    opponentRecentlyBlundered = true;
+
+                if (index >= 3 && (previousMoves[index - 3].Classification == "Blunder"))
+                    opponentRecentlyBlundered = true;
+
+                if (opponentRecentlyBlundered && bestWinRate >= 40.0)
+                    return "Miss";
+
+                if (secondBestGap >= 0.15 && bestWinRate >= 40.0)
+                    return "Miss";
+            }
             if (wpDrop <= 0.001) return ((secondBestGap > 0.10 && !isCapture) || secondBestGap > 0.7) ? "Great" : "Best";
             if (wpDrop <= 0.02) return ((secondBestGap > 0.10 && !isCapture) || secondBestGap > 0.7) ? "Great" : "Excellent";
             if (wpDrop <= 0.05) return ((secondBestGap > 0.10 && !isCapture) || secondBestGap > 0.7) ? "Great" : "Good";
             if (wpDrop <= 0.10) return "Inaccuracy";
-            if (wpDrop <= 0.20) return "Mistake";
+            if (wpDrop <= 0.25) return "Mistake";
             return "Blunder";
         }
 
@@ -200,6 +229,8 @@ namespace ChessReviewApp.Server.Services
             double winRate = 50 + 50 * ((2 / (1 + Math.Exp(-0.00368208 * cp))) - 1);
             return Math.Clamp(winRate, 0.0, 100.0);
         }
+   
+        
         private int EstimateElo(double accuracy, int elo)
         {
             //numbers from linear regression

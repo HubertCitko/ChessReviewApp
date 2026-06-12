@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ChessReviewApp.Server")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3cc9b11f5730066993a500576834913646dc3636")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0074ec606602eead2e241874bb94ed30b1e4d40e")]
 [assembly: System.Reflection.AssemblyProductAttribute("ChessReviewApp.Server")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ChessReviewApp.Server")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -110,12 +110,22 @@
       },
       "MoveData": {
         "required": [
-          "uci"
+          "uci",
+          "fen"
         ],
         "type": "object",
         "properties": {
           "uci": {
             "type": "string"
+          },
+          "fen": {
+            "type": "string"
+          },
+          "opening": {
+            "type": [
+              "null",
+              "string"
+            ]
           },
           "isCapture": {
             "type": "boolean"

@@ -1,5 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
-import { HubConnectionBuilder } from '@microsoft/signalr'
+import { HubConnectionBuilder } from '@microsoft/signalr';
+import { openingBook, findOpening } from "@chess-openings/eco.json";
+
 export const useMatchAnalysis = (selectedGame, rows) => {
     const [isAnalyzing, setIsAnalyzing] = useState(true);
     const [analysisProgress, setAnalysisProgress] = useState(0);
@@ -9,6 +11,7 @@ export const useMatchAnalysis = (selectedGame, rows) => {
     const [whiteEstimatedRating, setWhiteEstimatedRating] = useState(null);
     const [blackEstimatedRating, setBlackEstimatedRating] = useState(null);
     const [moveClassifications, setMoveClassifications] = useState([]);
+
     const activeAnalysisIdRef = useRef(null);
 
     // SignalR connection
@@ -31,24 +34,46 @@ export const useMatchAnalysis = (selectedGame, rows) => {
 
         return () => { connection.stop(); };
     }, []);
+
     // Fetch analysis
     useEffect(() => {
         if (!selectedGame || !selectedGame.pgn || !rows || rows.length === 0) return;
 
-        const movesDataPayload = [];
-        rows.forEach(row => {
-            if (row.white) movesDataPayload.push({ uci: row.white.uci, fen: row.white.fen });
-            if (row.black) movesDataPayload.push({ uci: row.black.uci, fen: row.black.fen });
-        });
-
-        // Generate a new analysis ID for this analysis session
-        const newAnalysisId = crypto.randomUUID();
-        activeAnalysisIdRef.current = newAnalysisId;
-
         const fetchAnalysis = async () => {
             setIsAnalyzing(true);
             setAnalysisProgress(0);
+
             try {
+                const openings = await openingBook();
+
+
+                const movesDataPayload = [];
+                rows.forEach(row => {
+                    if (row.white) {
+                        const whiteOpeningObj = findOpening(openings, row.white.fen);
+                        movesDataPayload.push({
+                            uci: row.white.uci,
+                            fen: row.white.fen,
+                            isCapture: row.white.isCapture,
+                            isForced: row.white.isForced,
+                            opening: whiteOpeningObj ? whiteOpeningObj.name : null
+                        });
+                    }
+                    if (row.black) {
+                        const blackOpeningObj = findOpening(openings, row.black.fen);
+                        movesDataPayload.push({
+                            uci: row.black.uci,
+                            fen: row.black.fen,
+                            isCapture: row.black.isCapture,
+                            isForced: row.black.isForced,
+                            opening: blackOpeningObj ? blackOpeningObj.name : null
+                        });
+                    }
+                });
+
+                const newAnalysisId = crypto.randomUUID();
+                activeAnalysisIdRef.current = newAnalysisId;
+
                 const response = await fetch('https://localhost:7058/api/GameAnalysis/classify', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
@@ -62,7 +87,7 @@ export const useMatchAnalysis = (selectedGame, rows) => {
 
                 if (!response.ok) {
                     const errorDetails = await response.text();
-                    console.error("Szczegóły błedu z backendu: ", errorDetails);
+                    console.error("Backend errors: ", errorDetails);
                     throw new Error('Failed to fetch analysis results. Please try again later.');
                 }
 
@@ -74,6 +99,7 @@ export const useMatchAnalysis = (selectedGame, rows) => {
 
                 const normalizedClassifications = data.moveEvaluations.map(item => ({
                     classification: item.classification || item.Classication,
+                    opening: item.openingName || item.OpeningName,
                     moveAccuracy: item.moveAccuracy || item.MoveAccuracy,
                     evaluation: Math.max(-10, Math.min(10, (item.generalEvaluation || item.GeneralEvaluation) / 100)),
                     bestMove: item.bestMove || item.BestMove,
