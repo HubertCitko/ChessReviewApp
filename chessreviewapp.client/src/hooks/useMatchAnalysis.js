@@ -55,6 +55,7 @@ export const useMatchAnalysis = (selectedGame, rows) => {
                             uci: row.white.uci,
                             fen: row.white.fen,
                             isCapture: row.white.isCapture,
+                            isRecapture: row.white.isRecapture,
                             isForced: row.white.isForced,
                             opening: whiteOpeningObj ? whiteOpeningObj.name : null
                         });
@@ -65,6 +66,7 @@ export const useMatchAnalysis = (selectedGame, rows) => {
                             uci: row.black.uci,
                             fen: row.black.fen,
                             isCapture: row.black.isCapture,
+                            isRecapture: row.black.isRecapture,
                             isForced: row.black.isForced,
                             opening: blackOpeningObj ? blackOpeningObj.name : null
                         });
@@ -96,7 +98,7 @@ export const useMatchAnalysis = (selectedGame, rows) => {
                 setBlackMatchAccuracy(data.blackAccuracy);
                 setWhiteEstimatedRating(data.whiteEstimatedElo);
                 setBlackEstimatedRating(data.blackEstimatedElo);
-
+                /*
                 const normalizedClassifications = data.moveEvaluations.map(item => ({
                     classification: item.classification || item.Classication,
                     opening: item.openingName || item.OpeningName,
@@ -104,6 +106,34 @@ export const useMatchAnalysis = (selectedGame, rows) => {
                     evaluation: Math.max(-10, Math.min(10, (item.generalEvaluation || item.GeneralEvaluation) / 100)),
                     bestMove: item.bestMove || item.BestMove,
                 }));
+                */
+                const normalizedClassifications = data.moveEvaluations.map(item => ({
+
+                    bestMove: item.bestMove ?? item.BestMove,
+                    classification: item.classification ?? item.Classification,
+
+                    winrate: item.winrate ?? item.Winrate,
+
+                    bestMoveWinrate: item.bestMoveWinrate ?? item.BestMoveWinrate,
+                    winrateDifference: item.winrateDifference ?? item.WinrateDifference,
+
+                    secondBestMoveWinrate: item.secondBestMoveWinrate ?? item.SecondBestMoveWinrate,
+                    secondWinrateDifference: item.secondWinrateDifference ?? item.SecondWinrateDifference,
+                    bestSecondWinrateDiffrence: item.bestSecondWinrateDiffrence ?? item.BestSecondWinrateDiffrence,
+
+                    generalEvaluation: Math.max(-10, Math.min(10, (item.generalEvaluation || item.GeneralEvaluation) / 100)),
+                    mateIn: item.mateIn ?? item.MateIn,
+                    myEvaluation: item.myEvaluation ?? item.MyEvaluation,
+                    bestEvaluation: item.bestEvaluation ?? item.BestEvaluation,
+
+                    secondBestEvaluation: item.secondBestEvaluation ?? item.SecondBestEvaluation,
+                    centipawnsDifference: item.centipawnsDifference ?? item.CentipawnsDifference,
+
+                    secondCentipawnsDifference: item.secondCentipawnsDifference ?? item.SecondCentipawnsDifference,
+
+                    moveAccuracy: item.moveAccuracy ?? item.MoveAccuracy
+                }));
+
                 setMoveClassifications(normalizedClassifications);
             } catch (error) {
                 console.error('Error fetching analysis results: ', error);
@@ -117,7 +147,7 @@ export const useMatchAnalysis = (selectedGame, rows) => {
 
     const chartData = moveClassifications.map((move, index) => ({
         moveNumber: Math.floor(index / 2) + 1,
-        evaluation: move.evaluation || 0,
+        evaluation: move.generalEvaluation || 0,
     }));
 
     return {

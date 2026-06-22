@@ -1,25 +1,48 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useState, useEffect} from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useChessGames } from '../hooks/useChessGames';
 import StatsPanel from '../components/Home/StatsPanel';
 import GameRow from '../components/Home/GameRow';
 import '../index.css';
 
 function Home() {
-    const [username, setUsername] = useState('');
+    const [searchParams, setSearchParams] = useSearchParams();
+    const [username, setUsername] = useState(() => {
+        const urlUser = searchParams.get('user');
+        const localUser = localStorage.getItem('lastSearchedUser');
+        return urlUser || localUser || '';
+    });
     const navigate = useNavigate();
 
     const { games, stats, loading, error, fetchGames } = useChessGames();
 
+    useEffect(() => {
+        if (username) {
+            fetchGames(username);
+            setSearchParams({ user: username });
+        }
+    }, []);
     const handleSearch = (e) => {
         e.preventDefault();
         if (username) {
+            setSearchParams({ user: username })
+            localStorage.setItem('lastSearchedUser', username);
             fetchGames(username);
         }
     };
 
     const handleGameClick = (gameObj, isWhite, openingName) => {
-        navigate('/match', {
+        navigate(`/match/${username}/${gameObj.uuid}`, {
+            state: {
+                selectedGame: gameObj,
+                isWhite: isWhite,
+                openingName: openingName
+            }
+        });
+    };
+
+    const handleDevClick = (gameObj, isWhite, openingName) => {
+        navigate(`/DEV/MoveStatistics/${username}/${gameObj.uuid}`, {
             state: {
                 selectedGame: gameObj,
                 isWhite: isWhite,
@@ -69,8 +92,9 @@ function Home() {
                         <h2 className="text-xl font-bold mb-6 text-[#b429f9] text-center">RECENT GAMES</h2>
 
                         <div className="flex flex-col gap-1">
-                            <div className="grid grid-cols-[1.5fr_2.5fr_1fr_1fr_1fr_1fr] gap-4 px-4 text-gray-400 text-sm tracking-wide uppercase text-left font-medium">
+                            <div className="grid grid-cols-[1.5fr_1fr_2.5fr_1fr_1fr_1fr_1fr] gap-4 px-4 text-gray-400 text-sm tracking-wide uppercase text-left font-medium">
                                 <div>Date & Time</div>
+                                <div>DevStats</div>
                                 <div>Match Details</div>
                                 <div className="text-center">Moves</div>
                                 <div className="text-center">Time Control</div>
@@ -84,6 +108,7 @@ function Home() {
                                     game={game}
                                     username={username}
                                     onGameClick={handleGameClick}
+                                    onDevClick={handleDevClick}
                                 />
                             ))}
                         </div>

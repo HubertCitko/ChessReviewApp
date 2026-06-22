@@ -1,8 +1,13 @@
 using ChessReviewApp.Server.Hubs;
 using ChessReviewApp.Server.Services;
+using ChessReviewApp.Server.Services.Interface;
+using ChessReviewApp.Server.Services.Background;
 using Scalar.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.Configuration
+    .AddJsonFile("appsettings.json", optional: false)
+    .AddJsonFile("secrets.json", optional: true);
 
 builder.Services.AddCors(options =>
 {
@@ -16,11 +21,17 @@ builder.Services.AddCors(options =>
 });
 
 builder.Services.AddScoped<IGameAnalysisService, GameAnalysisService>();
-
+builder.Services.AddScoped<GameAnalysisForBotService>();
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
-builder.Services.AddSignalR(); // Rejestracja serwisów SignalR
+builder.Services.AddSignalR();
 
+builder.Services.Configure<DiscordBotOptions>(options =>
+{
+    options.LastGame = DateTime.UtcNow;
+});
+builder.Services.Configure<DiscordConfig>(builder.Configuration.GetSection("Discord"));
+builder.Services.AddHostedService<DiscordBotUpdateService>();
 var app = builder.Build();
 
 app.UseDefaultFiles();

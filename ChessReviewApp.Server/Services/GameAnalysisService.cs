@@ -1,11 +1,11 @@
 ﻿using ChessReviewApp.Server.Models;
-using ChessReviewApp.Server.Services;
 using Microsoft.AspNetCore.SignalR;
 using ChessReviewApp.Server.Hubs;
 using System.Threading.Tasks;
 using System.Collections.Generic;
 using System;
 using System.Linq;
+using System.Diagnostics;
 
 
 namespace ChessReviewApp.Server.Services
@@ -28,9 +28,10 @@ namespace ChessReviewApp.Server.Services
         public async Task<AnalysisResultDto> AnalyzeGameAsync(MoveData[] movesData, string analysisId, int whiteElo, int blackElo)
         {
             string[] uciMoves = movesData.Select(m => m.Uci).ToArray();
-            string[] openingMoves = movesData.Select(m => m.Opening).ToArray();
+            string?[] openingMoves = movesData.Select(m => m.Opening).ToArray();
 
             List<MoveEvaluationDto> classifiedMoves = new List<MoveEvaluationDto>();
+            List<DetailedMoveEvaluationDto> DetailedClassifiedMoves = new List<DetailedMoveEvaluationDto>();
 
             double whiteAccuracySum = 0; int whiteMovesCount = 0;
             double blackAccuracySum = 0; int blackMovesCount = 0;
@@ -63,6 +64,7 @@ namespace ChessReviewApp.Server.Services
                         double bestWinRate = 50.0;
                         double secondBestWinRate = 50.0;
                         int bestMoveScore = 0;
+                        int secondBestMoveScore = 0;
                         string bestMoveUci = "N/A";
                         if (bestMoveEval.Count > 0)
                         {
@@ -71,8 +73,8 @@ namespace ChessReviewApp.Server.Services
                             bestMoveUci = basePositionEvals[0].BestMove;
                         }
                         if (secondBestMoveEval.Count > 0)
-                        {
-                            int secondBestMoveScore = -secondBestMoveEval[0].Centipawns;
+                        { 
+                            secondBestMoveScore = -secondBestMoveEval[0].Centipawns;
                             secondBestWinRate = CalculateWinRateEvaluation(secondBestMoveScore);
                         }
                         else
@@ -93,9 +95,10 @@ namespace ChessReviewApp.Server.Services
 
                         double currentWinRate = 50.0;
                         int movesScore = 0;
-
+                        int mateIn = 0;
                         if (actualMoveEvals.Count > 0)
                         {
+                            mateIn = actualMoveEvals[0].MateIn;
                             movesScore = -actualMoveEvals[0].Centipawns;
                             currentWinRate = CalculateWinRateEvaluation(movesScore);
                         }
@@ -107,15 +110,14 @@ namespace ChessReviewApp.Server.Services
 
                         // Calculate differences and classifications
                         int cpDiff = bestMoveScore - movesScore;
+                        int secondCpDiff = secondBestMoveScore - movesScore;
                         double diffBest = Math.Max(0, (bestWinRate - currentWinRate) / 100.0);
                         double diffSecondBestGap = Math.Max(0, (bestWinRate - secondBestWinRate) / 100.0);
 
                         string classification;
                         double moveAccuracy;
 
-                        string openingName = "N/A";
-                        if (openingMoves[i] != null)
-                            openingName = openingMoves[i];
+                        string openingName = openingMoves[i] ?? "N/A";
                         if (movesData[i].IsForced)
                         {
                             classification = "Forced";
@@ -128,7 +130,7 @@ namespace ChessReviewApp.Server.Services
                         }
                         else
                         {
-                            classification = Classify(diffBest, diffSecondBestGap, movesData[i].IsCapture, i,classifiedMoves,bestWinRate,currentWinRate);
+                            classification = Classify(diffBest, diffSecondBestGap, movesData[i].IsCapture, movesData[i].IsRecapture, i,DetailedClassifiedMoves,bestWinRate,currentWinRate);
                             moveAccuracy = 100.0 * Math.Exp(-_accuracyPenaltyFactor * diffBest);
                         }
 
@@ -147,21 +149,45 @@ namespace ChessReviewApp.Server.Services
                             blackMovesCount++;
                         }
 
+                        DetailedClassifiedMoves.Add(new DetailedMoveEvaluationDto
+                        {
+                            MoveUci = uciMoves[i],
+                            BestMove = bestMoveUci,
+                            Classification = classification,
+                            OpeningName = openingName,
+                            Winrate = Math.Round(currentWinRate, 1),
+                            BestMoveWinrate = Math.Round(bestWinRate, 1),
+                            WinrateDifference = Math.Round((bestWinRate - currentWinRate), 1),
+                            SecondBestMoveWinrate = Math.Round(secondBestWinRate, 1),
+                            SecondWinrateDifference = Math.Round((secondBestWinRate - currentWinRate), 1),
+                            BestSecondWinrateDiffrence = Math.Round((bestWinRate - secondBestWinRate), 1),
+                            GeneralEvaluation = absoluteEvaluation,
+
+                            MyEvaluation = movesScore,
+                            MateIn = mateIn,
+                            BestEvaluation = bestMoveScore,
+                            SecondBestEvaluation = secondBestMoveScore,
+                            CentipawnsDifference = cpDiff,
+                            SecondCentipawnsDifference = secondCpDiff,
+                            MoveAccuracy = Math.Round(moveAccuracy, 2)
+                        });
+                        /*
                         classifiedMoves.Add(new MoveEvaluationDto
                         {
                             MoveUci = uciMoves[i],
                             BestMove = bestMoveUci,
                             Classification = classification,
                             OpeningName = openingName,
-                            WinRate = currentWinRate,
-                            BestMoveWinRate = bestWinRate,
-                            WinRateDifference = bestWinRate - currentWinRate,
+                            Winrate = currentWinRate,
+                            BestMoveWinrate = bestWinRate,
+                            WinrateDifference = bestWinRate - currentWinRate,
+                            MateIn = actualMoveEvals[0].MateIn,
                             GeneralEvaluation = absoluteEvaluation,
                             CentipawnsDifference = cpDiff,
                             MoveAccuracy = moveAccuracy
-                        });
+                        }); */
 
-                        
+
                     }
 
                     // Final progress update to client
@@ -181,7 +207,8 @@ namespace ChessReviewApp.Server.Services
                         BlackAccuracy = finalBlackAccuracy,
                         WhiteEstimatedElo = estimatedWhiteElo,
                         BlackEstimatedElo = estimatedBlackElo,
-                        MoveEvaluations = classifiedMoves
+                        //MoveEvaluations = classifiedMoves
+                        MoveEvaluations = DetailedClassifiedMoves
                     };
 
                     return analysisResult;
@@ -194,31 +221,26 @@ namespace ChessReviewApp.Server.Services
             }
 
         }
-        private string Classify(double wpDrop, double secondBestGap, bool isCapture, int index, List<MoveEvaluationDto> previousMoves, double bestWinRate, double currentWinRate)
+        private string Classify(double wpDrop, double secondBestGap, bool isCapture, bool isRecapture, int index, List<DetailedMoveEvaluationDto> previousMoves, double bestWinRate, double currentWinRate)
         {
-            bool isCatastrophicBlunder = (wpDrop >= 0.25 && currentWinRate <= 25.0);
-
-            if (wpDrop >= 0.10 && !isCatastrophicBlunder)
+            if (wpDrop >= 0.10)
             {
-                if (bestWinRate > 65.0 && currentWinRate <= 55.0)
+                if(bestWinRate == 100)
+                {
                     return "Miss";
-                bool opponentRecentlyBlundered = false;
-
-                if (index >= 1 && (previousMoves[index - 1].Classification == "Blunder"))
-                    opponentRecentlyBlundered = true;
-
-                if (index >= 3 && (previousMoves[index - 3].Classification == "Blunder"))
-                    opponentRecentlyBlundered = true;
-
-                if (opponentRecentlyBlundered && bestWinRate >= 40.0)
+                }
+                if (index >= 1 && (previousMoves[index - 1].Classification == "Blunder") && bestWinRate > previousMoves[index - 1].Winrate)
+                {
+                    return "Miss";
+                }
+                        
+                if (index >= 3 && (previousMoves[index - 3].Classification == "Blunder") && bestWinRate > previousMoves[index - 3].Winrate)
                     return "Miss";
 
-                if (secondBestGap >= 0.15 && bestWinRate >= 40.0)
-                    return "Miss";
             }
-            if (wpDrop <= 0.001) return ((secondBestGap > 0.10 && !isCapture) || secondBestGap > 0.7) ? "Great" : "Best";
-            if (wpDrop <= 0.02) return ((secondBestGap > 0.10 && !isCapture) || secondBestGap > 0.7) ? "Great" : "Excellent";
-            if (wpDrop <= 0.05) return ((secondBestGap > 0.10 && !isCapture) || secondBestGap > 0.7) ? "Great" : "Good";
+            if (wpDrop <= 0.001) return ((secondBestGap > 0.05 && !isRecapture)) ? "Great" : "Best";
+            if (wpDrop <= 0.016) return "Excellent";
+            if (wpDrop <= 0.05) return  "Good";
             if (wpDrop <= 0.10) return "Inaccuracy";
             if (wpDrop <= 0.25) return "Mistake";
             return "Blunder";
@@ -234,7 +256,7 @@ namespace ChessReviewApp.Server.Services
         private int EstimateElo(double accuracy, int elo)
         {
             //numbers from linear regression
-            int rawEstimatedElo = (int)((32.651* accuracy) + (0.5291 * (double)elo) - 1716.6579);
+            int rawEstimatedElo = (int)((35.887* accuracy) + (0.4976 * (double)elo) - 1953.3471);
             int roundedElo = (rawEstimatedElo / 25) * 25;
             return roundedElo;
 

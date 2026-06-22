@@ -10,7 +10,6 @@
   </PropertyGroup>
   <ItemGroup>
     <Folder Include="src\components\Home\" />
-    <Folder Include="src\components\Match\" />
     <Folder Include="src\config\" />
     <Folder Include="src\adapters\" />
   </ItemGroup>

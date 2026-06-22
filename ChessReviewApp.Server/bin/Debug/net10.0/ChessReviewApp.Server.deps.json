@@ -8,12 +8,32 @@
     ".NETCoreApp,Version=v10.0": {
       "ChessReviewApp.Server/1.0.0": {
         "dependencies": {
+          "Gera.Chess": "1.2.0",
           "Microsoft.AspNetCore.OpenApi": "10.0.8",
-          "Microsoft.AspNetCore.SpaProxy": "10.0.8",
+          "Microsoft.AspNetCore.SpaProxy": "10.0.9",
           "Scalar.AspNetCore": "2.14.14"
         },
         "runtime": {
           "ChessReviewApp.Server.dll": {}
+        }
+      },
+      "Ardalis.SmartEnum/2.0.1": {
+        "runtime": {
+          "lib/netstandard2.0/Ardalis.SmartEnum.dll": {
+            "assemblyVersion": "1.0.8.0",
+            "fileVersion": "1.0.8.0"
+          }
+        }
+      },
+      "Gera.Chess/1.2.0": {
+        "dependencies": {
+          "Ardalis.SmartEnum": "2.0.1"
+        },
+        "runtime": {
+          "lib/net8.0/ChessLibrary.dll": {
+            "assemblyVersion": "1.2.0.0",
+            "fileVersion": "1.2.0.0"
+          }
         }
       },
       "Microsoft.AspNetCore.OpenApi/10.0.8": {
@@ -27,11 +47,11 @@
           }
         }
       },
-      "Microsoft.AspNetCore.SpaProxy/10.0.8": {
+      "Microsoft.AspNetCore.SpaProxy/10.0.9": {
         "runtime": {
           "lib/net10.0/Microsoft.AspNetCore.SpaProxy.dll": {
-            "assemblyVersion": "10.0.8.0",
-            "fileVersion": "10.0.826.23019"
+            "assemblyVersion": "10.0.9.0",
+            "fileVersion": "10.0.926.27113"
           }
         }
       },
@@ -59,6 +79,20 @@
       "serviceable": false,
       "sha512": ""
     },
+    "Ardalis.SmartEnum/2.0.1": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-tukxECzQuEXRGUzalYGF90CrD0hqW+308J3IaDKUoIavF3npUGVGn2ptumDSMIdZWInjPTlk3eJrrZuAePQbYA==",
+      "path": "ardalis.smartenum/2.0.1",
+      "hashPath": "ardalis.smartenum.2.0.1.nupkg.sha512"
+    },
+    "Gera.Chess/1.2.0": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-zinzizUTdkhGMMwt/f7J/AoldRvpbND5zBZrB9b8B/SLhi93lCrLnaQg5KAT4JUpDptNVUHtfggQIk6xQHD4kw==",
+      "path": "gera.chess/1.2.0",
+      "hashPath": "gera.chess.1.2.0.nupkg.sha512"
+    },
     "Microsoft.AspNetCore.OpenApi/10.0.8": {
       "type": "package",
       "serviceable": true,
@@ -66,12 +100,12 @@
       "path": "microsoft.aspnetcore.openapi/10.0.8",
       "hashPath": "microsoft.aspnetcore.openapi.10.0.8.nupkg.sha512"
     },
-    "Microsoft.AspNetCore.SpaProxy/10.0.8": {
+    "Microsoft.AspNetCore.SpaProxy/10.0.9": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-cEd54UPTq1CGPFLfptXbAM6OiwLi7Rrrue1eDxUmJXG2A5/M+a56xgmDTt1N8tFDjX2eYWYFsu9ufFFxXWEf0w==",
-      "path": "microsoft.aspnetcore.spaproxy/10.0.8",
-      "hashPath": "microsoft.aspnetcore.spaproxy.10.0.8.nupkg.sha512"
+      "sha512": "sha512-L1HSW5gIC3mouMqfpUfCEPBKSimIFHdh6D6QMxJi5MJ8dv1ZOVyeL8DyX4lV5TCnn919Iz7hNxg1evVh31gXQA==",
+      "path": "microsoft.aspnetcore.spaproxy/10.0.9",
+      "hashPath": "microsoft.aspnetcore.spaproxy.10.0.9.nupkg.sha512"
     },
     "Microsoft.OpenApi/2.0.0": {
       "type": "package",

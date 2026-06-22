@@ -1,11 +1,13 @@
 {
   "version": 2,
-  "dgSpecHash": "Ybgt9KGj2NI=",
+  "dgSpecHash": "tEFcpBhnk5s=",
   "success": true,
   "projectFilePath": "C:\\Users\\Hubert\\source\\repos\\ChessReviewApp\\ChessReviewApp.Server\\ChessReviewApp.Server.csproj",
   "expectedPackageFiles": [
+    "C:\\Users\\Hubert\\.nuget\\packages\\ardalis.smartenum\\2.0.1\\ardalis.smartenum.2.0.1.nupkg.sha512",
+    "C:\\Users\\Hubert\\.nuget\\packages\\gera.chess\\1.2.0\\gera.chess.1.2.0.nupkg.sha512",
     "C:\\Users\\Hubert\\.nuget\\packages\\microsoft.aspnetcore.openapi\\10.0.8\\microsoft.aspnetcore.openapi.10.0.8.nupkg.sha512",
-    "C:\\Users\\Hubert\\.nuget\\packages\\microsoft.aspnetcore.spaproxy\\10.0.8\\microsoft.aspnetcore.spaproxy.10.0.8.nupkg.sha512",
+    "C:\\Users\\Hubert\\.nuget\\packages\\microsoft.aspnetcore.spaproxy\\10.0.9\\microsoft.aspnetcore.spaproxy.10.0.9.nupkg.sha512",
     "C:\\Users\\Hubert\\.nuget\\packages\\microsoft.openapi\\2.0.0\\microsoft.openapi.2.0.0.nupkg.sha512",
     "C:\\Users\\Hubert\\.nuget\\packages\\scalar.aspnetcore\\2.14.14\\scalar.aspnetcore.2.14.14.nupkg.sha512"
   ],

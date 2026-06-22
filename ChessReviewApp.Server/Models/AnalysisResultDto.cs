@@ -6,6 +6,6 @@
         public double BlackAccuracy { get; set; }
         public int WhiteEstimatedElo { get; set;}
         public int BlackEstimatedElo { get; set; }
-        public List<MoveEvaluationDto> MoveEvaluations { get; set; } = new List<MoveEvaluationDto>();
+        public List<DetailedMoveEvaluationDto> MoveEvaluations { get; set; } = new List<DetailedMoveEvaluationDto>();
     }
 }

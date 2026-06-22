@@ -1,5 +1,4 @@
-﻿using ChessReviewApp.Server.Services;
-using ChessReviewApp.Server.Models;
+﻿using ChessReviewApp.Server.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.SignalR;
 using ChessReviewApp.Server.Hubs;
@@ -7,6 +6,7 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using System;
 using System.Linq;
+using ChessReviewApp.Server.Services;
 
 namespace ChessReviewApp.Server.Controllers
 {

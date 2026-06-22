@@ -1,27 +1,44 @@
-import { useLocation, Link } from 'react-router-dom';
+import { useLocation, Link, useParams } from 'react-router-dom';
 import { Chessboard } from 'react-chessboard';
-import { useState, useMemo } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { ArrowBigLeft, ArrowBigRight } from 'lucide-react';
 
 import EvaluationBar from '../components/Match/EvaluationBar';
 import LoadingMoves from '../components/Match/LoadingMoves'
 import MoveRows from '../components/Match/MoveRows'
+import MovesCounts from '../components/Match/MovesCounts'
 import MoveIcon from '../components/Match/MoveIcon';
 import MatchChart from '../components/Match/MatchChart';
 import PlayerMetricCard from '../components/Match/PlayerMetricCard';
 import PlayerCard from '../components/Match/PlayerCard';
-import { parsePgnToRows } from '../utils/pgnParser';
 
+import { parsePgnToRows } from '../utils/pgnParser';
+import { countMoves } from '../utils/countMoves';
 import { useMatchAnalysis } from '../hooks/useMatchAnalysis';
+import { useChessGames } from '../hooks/useChessGames';
 import { usePlayerProfiles } from '../hooks/usePlayerProfiles';
 
 import '../index.css';
 
 function MatchView() {
+    const { username, uuid } = useParams();
+    const { fetchGames, games } = useChessGames();
     const location = useLocation();
-    const selectedGame = location.state?.selectedGame;
-    const isWhite = location.state?.isWhite;
-    const openingName = location.state?.openingName || "Unknown Opening";
+
+    const selectedGame = useMemo(() => {
+        if (location.state?.selectedGame) return location.state.selectedGame;
+        return games.find(g => g.uuid === uuid) || null;
+    }, [location.state, games, uuid]);
+
+    const isWhite = useMemo(() => {
+        if (location.state?.isWhite !== undefined) return location.state.isWhite;
+        if (selectedGame && username) {
+            return selectedGame.white.username.toLowerCase() === username.toLowerCase();
+        }
+        return null;
+    }, [location.state, selectedGame, username]);
+
+    const openingName = location.state?.openingName || "Opening z linku (do uzupełnienia)";
 
     const rows = useMemo(() => selectedGame ? parsePgnToRows(selectedGame.pgn) : [], [selectedGame]);
 
@@ -40,12 +57,12 @@ function MatchView() {
         return fens;
     }, [rows]);
 
-
     const [currentFen, setCurrentFen] = useState("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1");
     const [moveIndex, setMoveIndex] = useState(0);
     const [time, setTime] = useState({ mine: matchTime, oponent: matchTime });
 
     const { avatars, nicknames, elos, nationalities } = usePlayerProfiles(selectedGame, isWhite);
+
     const {
         isAnalyzing,
         analysisProgress,
@@ -58,17 +75,18 @@ function MatchView() {
         chartData
     } = useMatchAnalysis(selectedGame, rows);
 
-    if (!selectedGame) {
-        return (
-            <div className="min-h-screen bg-[#191a24] text-white p-8 flex items-center justify-center">
-                <div className="text-center">
-                    <h1 className="text-2xl text-[#b429f9] mb-4">No game selected</h1>
-                    <p className="text-gray-400 mb-6">Please go back and select a game to view the match details.</p>
-                    <Link to="/" className="text-[#b429f9] hover:underline">Go Back</Link>
-                </div>
-            </div>
-        );
-    }
+    const { whiteMoves = {}, blackMoves = {} } = useMemo(() => {
+        return countMoves(moveClassifications) || {};
+    }, [moveClassifications]);
+
+    useEffect(() => {
+        if (!location.state?.selectedGame && username && games.length === 0) {
+            fetchGames(username);
+        }
+
+    }, [username]);
+
+
     const handleSelectMove = (fen, timeUpdate, newMoveIndex) => {
         setCurrentFen(fen);
         setTime(prev => ({ ...prev, ...timeUpdate }));
@@ -165,7 +183,8 @@ function MatchView() {
     };
 
     const currentClassification = moveIndex > 0 ? moveClassifications[moveIndex - 1]?.classification : null;
-    const currentEvaluation = (moveIndex > 0 && moveClassifications[moveIndex - 1]) ? moveClassifications[moveIndex - 1].evaluation : 0;
+    let currentEvaluation = (moveIndex > 0 && moveClassifications[moveIndex - 1]) ? moveClassifications[moveIndex - 1].generalEvaluation : 0;
+    const currentMateIn = moveIndex > 0 ? (moveClassifications[moveIndex - 1]?.mateIn || null) : null;
     const currentBestMove = (moveIndex > 0 && moveClassifications[moveIndex - 1]?.classification !== "Best") ? moveClassifications[moveIndex - 1]?.bestMove : null;
     const currentGradient = isWhite ? (currentEvaluation > 0 ? currentEvaluation/10 : 0.0) : ( currentEvaluation < 0 ? -currentEvaluation/10 : 0.0)
     let bestArrow = [];
@@ -218,7 +237,16 @@ function MatchView() {
                             <div className="w-full h-[300px] bg-[#191a24]/70 border border-[#b429f9]/20 animate-pulse rounded-lg" />
                         )}
                     </div>
-
+                    <div className="min-h-[300px] w-full">
+                        {!isAnalyzing ? (
+                            <div className="flex flex-cols border border-[#b429f9] rounded-lg bg-[#191a24]">
+                                <MovesCounts moveNumbers={whiteMoves} color="White" isWhite={isWhite} />
+                                <MovesCounts moveNumbers={blackMoves} color="Black" isWhite={isWhite} />
+                            </div>
+                        ) : (
+                            <div className="w-full h-[300px] bg-[#191a24]/70 border border-[#b429f9]/20 animate-pulse rounded-lg" />
+                        )}
+                    </div>
 
                 </div>
 
@@ -249,7 +277,7 @@ function MatchView() {
                             <div className="flex flex-row gap-4 h-[825px]">
                                 {!isAnalyzing && moveClassifications?.length > 0 && (
                                     <div className="h-full py-1">
-                                        <EvaluationBar evaluation={currentEvaluation} isWhiteBottom={isWhite} />
+                                        <EvaluationBar evaluation={currentEvaluation} isWhiteBottom={isWhite} mateIn={currentMateIn} />
                                     </div>
                                 )}
 

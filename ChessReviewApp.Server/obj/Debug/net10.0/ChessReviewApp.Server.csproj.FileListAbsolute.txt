@@ -38,3 +38,7 @@ C:\Users\Hubert\source\repos\ChessReviewApp\ChessReviewApp.Server\obj\Debug\net1
 C:\Users\Hubert\source\repos\ChessReviewApp\ChessReviewApp.Server\bin\Debug\net10.0\Scalar.AspNetCore.dll
 C:\Users\Hubert\source\repos\ChessReviewApp\ChessReviewApp.Server\obj\Debug\net10.0\ChessReviewApp.Server.sourcelink.json
 C:\Users\Hubert\source\repos\ChessReviewApp\ChessReviewApp.Server\bin\Debug\net10.0\Data\openings.json
+C:\Users\Hubert\source\repos\ChessReviewApp\ChessReviewApp.Server\bin\Debug\net10.0\secrets.json
+C:\Users\Hubert\source\repos\ChessReviewApp\ChessReviewApp.Server\bin\Debug\net10.0\libman.json
+C:\Users\Hubert\source\repos\ChessReviewApp\ChessReviewApp.Server\bin\Debug\net10.0\Ardalis.SmartEnum.dll
+C:\Users\Hubert\source\repos\ChessReviewApp\ChessReviewApp.Server\bin\Debug\net10.0\ChessLibrary.dll

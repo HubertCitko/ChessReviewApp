@@ -1,13 +1,13 @@
 import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, ReferenceLine } from 'recharts';
 
 const MatchChart = ({ chartData }) => {
-
+    console.log("Dane w wykresie:", chartData);
     return (
         <div className="w-full min-h-[300px] max-h-[300px] border border-[#b429f9] rounded-lg p-4 bg-[#191a24] flex flex-col">
             <h3 className="text-gray-400 text-sm mb-4 text-center">Game Evaluation</h3>
 
-            <div className="w-full h-[220px]">
-                <ResponsiveContainer width="100%" height="100%">
+            <div className="w-full flex-1 min-h-0 min-w-0 relative">
+                <ResponsiveContainer width="100%" height={220} minWidth={1} minHeight={1}>
                     <AreaChart data={chartData} margin={{ top: 10, right: 0, left: -20, bottom: 0 }}>
                         <defs>
                             <linearGradient id="colorEval" x1="0" y1="0" x2="0" y2="1">
