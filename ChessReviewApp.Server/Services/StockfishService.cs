@@ -142,13 +142,25 @@ namespace ChessReviewApp.Server.Services
 
         public void Stop()
         {
-            if (_stockfishProcess != null && !_stockfishProcess.HasExited)
+            if (_stockfishProcess == null) return;
+
+            try
             {
-                _stockfishProcess.StandardInput.WriteLine("quit");
-                if (!_stockfishProcess.WaitForExit(1000))
+                if (!_stockfishProcess.HasExited)
                 {
-                    _stockfishProcess.Kill();
+                    _stockfishProcess.StandardInput.WriteLine("quit");
+                    if (!_stockfishProcess.WaitForExit(1000))
+                    {
+                        _stockfishProcess.Kill();
+                    }
                 }
+            }
+            catch (InvalidOperationException)
+            {
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"Error stopping Stockfish: {ex.Message}");
             }
         }
         public void Dispose()

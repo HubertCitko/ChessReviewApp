@@ -1,8 +1,9 @@
 using ChessReviewApp.Server.Hubs;
 using ChessReviewApp.Server.Services;
-using ChessReviewApp.Server.Services.Interface;
 using ChessReviewApp.Server.Services.Background;
+using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
+using ChessReviewApp.Database;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Configuration
@@ -16,11 +17,16 @@ builder.Services.AddCors(options =>
         policy.WithOrigins("http://localhost:5173", "https://localhost:5173")
               .AllowAnyHeader()
               .AllowAnyMethod()
-              .AllowCredentials(); //
+              .AllowCredentials(); 
     });
 });
+builder.Services.AddDbContext<AppDbContext>(optionsBuilder =>
+{
+    optionsBuilder.UseSqlServer(builder.Configuration["DbConnectionString"]);
+});
 
-builder.Services.AddScoped<IGameAnalysisService, GameAnalysisService>();
+builder.Services.AddScoped<GameAnalysisService>();
+builder.Services.AddScoped<GamesInDatabaseService>();
 builder.Services.AddScoped<GameAnalysisForBotService>();
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();

@@ -1,9 +1,10 @@
-import { useState, useEffect} from 'react';
+import { useState, useMemo, useEffect} from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useChessGames } from '../hooks/useChessGames';
 import StatsPanel from '../components/Home/StatsPanel';
 import GameRow from '../components/Home/GameRow';
 import '../index.css';
+import { useDatabaseAvailibility } from '../hooks/useDatabaseAvailability';
 
 function Home() {
     const [searchParams, setSearchParams] = useSearchParams();
@@ -15,6 +16,11 @@ function Home() {
     const navigate = useNavigate();
 
     const { games, stats, loading, error, fetchGames } = useChessGames();
+
+    const gameUUIDs = useMemo(() => {
+        return games.map(game => game.uuid);
+    }, [games]);
+    const availibleGamesInDb = useDatabaseAvailibility(gameUUIDs);
 
     useEffect(() => {
         if (username) {
@@ -92,8 +98,9 @@ function Home() {
                         <h2 className="text-xl font-bold mb-6 text-[#b429f9] text-center">RECENT GAMES</h2>
 
                         <div className="flex flex-col gap-1">
-                            <div className="grid grid-cols-[1.5fr_1fr_2.5fr_1fr_1fr_1fr_1fr] gap-4 px-4 text-gray-400 text-sm tracking-wide uppercase text-left font-medium">
+                            <div className="grid grid-cols-[1.5fr_1fr_1fr_2.5fr_1fr_1fr_1fr_1fr] gap-4 px-4 text-gray-400 text-sm tracking-wide uppercase text-left font-medium">
                                 <div>Date & Time</div>
+                                <div>Checked</div>
                                 <div>DevStats</div>
                                 <div>Match Details</div>
                                 <div className="text-center">Moves</div>
@@ -104,11 +111,12 @@ function Home() {
 
                             {games.map((game, index) => (
                                 <GameRow
-                                    key={index}
+                                    key={game.uuid || index}
                                     game={game}
                                     username={username}
                                     onGameClick={handleGameClick}
                                     onDevClick={handleDevClick}
+                                    isInDatabase={availibleGamesInDb[index] ?? false}
                                 />
                             ))}
                         </div>

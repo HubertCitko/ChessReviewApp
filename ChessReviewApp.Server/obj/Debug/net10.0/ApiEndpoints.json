@@ -1,5 +1,21 @@
 [
   {
+    "ContainingType": "ChessReviewApp.Server.Controllers.AnalysisInDatabaseController",
+    "Method": "GamesAvalibleInDatabase",
+    "RelativePath": "api/AnalysisInDatabase/checkGamesInDatabase",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "gamesUUIDs",
+        "Type": "System.String[]",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "ChessReviewApp.Server.Controllers.GameAnalysisController",
     "Method": "GetMovesClassification",
     "RelativePath": "api/GameAnalysis/classify",

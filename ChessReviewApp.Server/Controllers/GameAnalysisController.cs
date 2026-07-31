@@ -15,8 +15,8 @@ namespace ChessReviewApp.Server.Controllers
     [Route("api/[controller]")]
     public class GameAnalysisController : ControllerBase
     {
-        private readonly IGameAnalysisService _analysisService;
-        public GameAnalysisController(IGameAnalysisService analysisService)
+        private readonly GameAnalysisService _analysisService;
+        public GameAnalysisController(GameAnalysisService analysisService)
         {
             _analysisService = analysisService;
         }
@@ -29,7 +29,7 @@ namespace ChessReviewApp.Server.Controllers
                 return BadRequest("Invalid payload");
             }
 
-            var analysisResult = await _analysisService.AnalyzeGameAsync(analysisRequest.Moves, analysisRequest.AnalysisId, analysisRequest.WhiteElo, analysisRequest.BlackElo);
+            var analysisResult = await _analysisService.AnalyzeGameAsync(analysisRequest.Moves, analysisRequest.GameUUID, analysisRequest.AnalysisId, analysisRequest.WhiteElo, analysisRequest.BlackElo);
 
             return Ok(analysisResult);
         }

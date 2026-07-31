@@ -1,6 +1,6 @@
 import { StopIcon, CheckCircleIcon, MinusCircleIcon, XCircleIcon } from "@heroicons/react/24/solid";
-import { Clock } from 'lucide-react';
-import { Wrench } from 'lucide-react';
+import { Clock, Wrench, SearchCheck } from 'lucide-react';
+import {  } from 'lucide-react';
 const getMatchResult = (player, opponent) => {
     if (player.result === 'win') return 'win';
     if (opponent.result === 'win') return 'loss';
@@ -42,7 +42,7 @@ const MATCH_UI_CONFIG = {
     }
 };
 
-const GameRow = ({ game, username, onGameClick, onDevClick}) => {
+const GameRow = ({ game, username, onGameClick, onDevClick, isInDatabase}) => {
     const isWhite = game.white.username.toLowerCase() === username.toLowerCase();
     const player = isWhite ? game.white : game.black;
     const opponent = isWhite ? game.black : game.white;
@@ -59,7 +59,7 @@ const GameRow = ({ game, username, onGameClick, onDevClick}) => {
         <div
             onClick={() => onGameClick(game, isWhite, opening)}
             className={`
-        relative group grid grid-cols-[1.5fr_1fr_2.5fr_1fr_1fr_1fr_1fr] items-center gap-4 p-4
+        relative group grid grid-cols-[1.5fr_0.5fr_1fr_2.5fr_1fr_1fr_1fr_1fr] items-center gap-4 p-4
         bg-[#454655] rounded shadow-sm cursor-pointer overflow-hidden
         border-y border-r border-t-transparent border-b-transparent border-r-transparent
         border-l-8 ${isWhite ? 'border-l-white' : 'border-l-gray-800'}
@@ -76,6 +76,9 @@ const GameRow = ({ game, username, onGameClick, onDevClick}) => {
                 <div className="text-md text-gray-500 font-normal">
                     {date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                 </div>
+            </div>
+            <div className=" w-7 flex items-center gap-2">
+                <SearchCheck className={`w-7 h-7 ${isInDatabase ? 'text-green-500 ' : 'text-black-500'}`} />
             </div>
             <button className="relative flex items-center justify-center z-10 text-center text-gray-400 w-[60px] h-[60px] border-3 rounded duration-700"
                 onClick={(e) => {

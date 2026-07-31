@@ -38,7 +38,7 @@ function MatchView() {
         return null;
     }, [location.state, selectedGame, username]);
 
-    const openingName = location.state?.openingName || "Opening z linku (do uzupełnienia)";
+    const openingName = location.state?.openingName || "Opening";
 
     const rows = useMemo(() => selectedGame ? parsePgnToRows(selectedGame.pgn) : [], [selectedGame]);
 
@@ -203,9 +203,6 @@ function MatchView() {
 
                 {/* Left Column*/}
                 <div className="bg-[#2b2d42] h-full w-full p-6 flex flex-col gap-6">
-                   
-                    
-
                     
                     <div className="min-h-[150px] w-full">
                         {!isAnalyzing && chartData?.length > 0 ? (

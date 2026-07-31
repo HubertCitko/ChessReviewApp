@@ -80,7 +80,9 @@ export const useMatchAnalysis = (selectedGame, rows) => {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
+
                         AnalysisId: newAnalysisId,
+                        GameUUID: selectedGame.uuid,
                         Moves: movesDataPayload,
                         WhiteElo: selectedGame.white.rating,
                         BlackElo: selectedGame.black.rating
@@ -98,15 +100,6 @@ export const useMatchAnalysis = (selectedGame, rows) => {
                 setBlackMatchAccuracy(data.blackAccuracy);
                 setWhiteEstimatedRating(data.whiteEstimatedElo);
                 setBlackEstimatedRating(data.blackEstimatedElo);
-                /*
-                const normalizedClassifications = data.moveEvaluations.map(item => ({
-                    classification: item.classification || item.Classication,
-                    opening: item.openingName || item.OpeningName,
-                    moveAccuracy: item.moveAccuracy || item.MoveAccuracy,
-                    evaluation: Math.max(-10, Math.min(10, (item.generalEvaluation || item.GeneralEvaluation) / 100)),
-                    bestMove: item.bestMove || item.BestMove,
-                }));
-                */
                 const normalizedClassifications = data.moveEvaluations.map(item => ({
 
                     bestMove: item.bestMove ?? item.BestMove,

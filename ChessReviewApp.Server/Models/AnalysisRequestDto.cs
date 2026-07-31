@@ -6,6 +6,7 @@ namespace ChessReviewApp.Server.Models
     {
 
         public string AnalysisId { get; set; } = string.Empty;
+        public string GameUUID { get; set; } = string.Empty;
         public MoveData[] Moves { get; set; } = Array.Empty<MoveData>();
         public int WhiteElo { get; set; }
         public int BlackElo { get;set; }

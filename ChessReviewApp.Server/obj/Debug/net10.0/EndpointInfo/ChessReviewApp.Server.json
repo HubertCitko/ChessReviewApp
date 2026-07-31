@@ -13,6 +13,47 @@
     }
   ],
   "paths": {
+    "/api/AnalysisInDatabase/checkGamesInDatabase": {
+      "post": {
+        "tags": [
+          "AnalysisInDatabase"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "text/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
     "/api/GameAnalysis/classify": {
       "post": {
         "tags": [
@@ -52,6 +93,9 @@
         "type": "object",
         "properties": {
           "analysisId": {
+            "type": "string"
+          },
+          "gameUUID": {
             "type": "string"
           },
           "moves": {
@@ -111,6 +155,9 @@
     }
   },
   "tags": [
+    {
+      "name": "AnalysisInDatabase"
+    },
     {
       "name": "GameAnalysis"
     }

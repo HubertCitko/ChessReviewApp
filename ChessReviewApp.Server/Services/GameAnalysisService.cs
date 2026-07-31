@@ -6,27 +6,51 @@ using System.Collections.Generic;
 using System;
 using System.Linq;
 using System.Diagnostics;
+using ChessReviewApp.Database;
+using Microsoft.EntityFrameworkCore;
 
 
 namespace ChessReviewApp.Server.Services
 {
-    public class GameAnalysisService : IGameAnalysisService
+    public class GameAnalysisService
     {
         private readonly IHubContext<ChessHub> _hubContext;
         private readonly string _stockfishPath;
         private readonly int _defaultDepth;
         private readonly double _accuracyPenaltyFactor;
-        public GameAnalysisService(IHubContext<ChessHub> hubContext, IConfiguration configuration)
+        private readonly AppDbContext _context;
+        public GameAnalysisService(IHubContext<ChessHub> hubContext, IConfiguration configuration, AppDbContext context)
         {
             _hubContext = hubContext;
             _stockfishPath = configuration["ChessSettings:StockfishPath"] 
                 ?? throw new InvalidOperationException("Stockfish path is not configured.");
             _defaultDepth = int.Parse(configuration["ChessSettings:DefaultDepth"] ?? "16");
             _accuracyPenaltyFactor = double.Parse(configuration["ChessSettings:AccuracyPenaltyFactor"] ?? "16");
+            _context = context;
         }
 
-        public async Task<AnalysisResultDto> AnalyzeGameAsync(MoveData[] movesData, string analysisId, int whiteElo, int blackElo)
+        public async Task<AnalysisResultDto> AnalyzeGameAsync(MoveData[] movesData, string gameUUID, string analysisId, int whiteElo, int blackElo)
         {
+            // Check the database to see if this game has already been analyzed
+            Guid parsedGameId = Guid.Parse(gameUUID);
+            var existingGame = await _context.GameAnalyses
+                .Include(g => g.MoveEvaluations)
+                .FirstOrDefaultAsync(g => g.Id == parsedGameId);
+
+            if (existingGame != null)
+            {
+                await _hubContext.Clients.All.SendAsync("AnalysisProgress", analysisId, 100, "Loaded from DB");
+
+                return new AnalysisResultDto
+                {
+                    WhiteAccuracy = existingGame.WhiteAccuracy,
+                    BlackAccuracy = existingGame.BlackAccuracy,
+                    WhiteEstimatedElo = existingGame.WhiteEstimatedElo,
+                    BlackEstimatedElo = existingGame.BlackEstimatedElo,
+                    MoveEvaluations = existingGame.MoveEvaluations.OrderBy(m => m.MoveNumber).Select(m => ToDto(m)).ToList()
+                };
+            }
+
             string[] uciMoves = movesData.Select(m => m.Uci).ToArray();
             string?[] openingMoves = movesData.Select(m => m.Opening).ToArray();
 
@@ -171,23 +195,6 @@ namespace ChessReviewApp.Server.Services
                             SecondCentipawnsDifference = secondCpDiff,
                             MoveAccuracy = Math.Round(moveAccuracy, 2)
                         });
-                        /*
-                        classifiedMoves.Add(new MoveEvaluationDto
-                        {
-                            MoveUci = uciMoves[i],
-                            BestMove = bestMoveUci,
-                            Classification = classification,
-                            OpeningName = openingName,
-                            Winrate = currentWinRate,
-                            BestMoveWinrate = bestWinRate,
-                            WinrateDifference = bestWinRate - currentWinRate,
-                            MateIn = actualMoveEvals[0].MateIn,
-                            GeneralEvaluation = absoluteEvaluation,
-                            CentipawnsDifference = cpDiff,
-                            MoveAccuracy = moveAccuracy
-                        }); */
-
-
                     }
 
                     // Final progress update to client
@@ -207,10 +214,28 @@ namespace ChessReviewApp.Server.Services
                         BlackAccuracy = finalBlackAccuracy,
                         WhiteEstimatedElo = estimatedWhiteElo,
                         BlackEstimatedElo = estimatedBlackElo,
-                        //MoveEvaluations = classifiedMoves
                         MoveEvaluations = DetailedClassifiedMoves
                     };
-
+                    // Save game to database
+                    var newGameEntity = new GameAnalysis
+                    {
+                        Id = parsedGameId,
+                        WhiteAccuracy = analysisResult.WhiteAccuracy,
+                        BlackAccuracy = analysisResult.BlackAccuracy,
+                        WhiteEstimatedElo = analysisResult.WhiteEstimatedElo,
+                        BlackEstimatedElo = analysisResult.BlackEstimatedElo,
+                        MoveEvaluations = analysisResult.MoveEvaluations.Select((dto,index) => FromDto(dto,index, parsedGameId)).ToList()
+                    };
+                    _context.GameAnalyses.Add(newGameEntity);
+                    try
+                    {
+                        await _context.SaveChangesAsync();
+                    }
+                    catch (DbUpdateException ex)
+                    {
+                        Console.WriteLine($"WARNING {parsedGameId} already saved! \n {ex}");
+                        _context.Entry(newGameEntity).State = EntityState.Detached;
+                    }
                     return analysisResult;
                 }
                 catch (Exception ex)
@@ -260,6 +285,57 @@ namespace ChessReviewApp.Server.Services
             int roundedElo = (rawEstimatedElo / 25) * 25;
             return roundedElo;
 
+        }
+        private DetailedMoveEvaluationDto ToDto(DetailedMoveEvaluation move)
+        {
+            return new DetailedMoveEvaluationDto
+            {
+                MoveUci = move.MoveUci,
+                BestMove = move.BestMove,
+                Classification = move.Classification,
+                OpeningName = move.OpeningName,
+                Winrate = move.Winrate,
+                BestMoveWinrate = move.BestMoveWinrate,
+                WinrateDifference = move.WinrateDifference,
+                SecondBestMoveWinrate = move.SecondBestMoveWinrate,
+                SecondWinrateDifference = move.SecondWinrateDifference,
+                BestSecondWinrateDiffrence = move.BestSecondWinrateDiffrence,
+                GeneralEvaluation = move.GeneralEvaluation,
+                MyEvaluation = move.MyEvaluation,
+                MateIn = move.MateIn,
+                BestEvaluation = move.BestEvaluation,
+                SecondBestEvaluation = move.SecondBestEvaluation,
+                CentipawnsDifference = move.CentipawnsDifference,
+                SecondCentipawnsDifference = move.SecondCentipawnsDifference,
+                MoveAccuracy = move.MoveAccuracy
+            };
+        }
+        private DetailedMoveEvaluation FromDto(DetailedMoveEvaluationDto move, int index, Guid gameID)
+        {
+            return new DetailedMoveEvaluation
+            {
+                Id = Guid.NewGuid(),
+                GameAnalysisId = gameID,
+                MoveNumber = index,
+                MoveUci = move.MoveUci,
+                BestMove = move.BestMove,
+                Classification = move.Classification,
+                OpeningName = move.OpeningName,
+                Winrate = move.Winrate,
+                BestMoveWinrate = move.BestMoveWinrate,
+                WinrateDifference = move.WinrateDifference,
+                SecondBestMoveWinrate = move.SecondBestMoveWinrate,
+                SecondWinrateDifference = move.SecondWinrateDifference,
+                BestSecondWinrateDiffrence = move.BestSecondWinrateDiffrence,
+                GeneralEvaluation = move.GeneralEvaluation,
+                MyEvaluation = move.MyEvaluation,
+                MateIn = move.MateIn,
+                BestEvaluation = move.BestEvaluation,
+                SecondBestEvaluation = move.SecondBestEvaluation,
+                CentipawnsDifference = move.CentipawnsDifference,
+                SecondCentipawnsDifference = move.SecondCentipawnsDifference,
+                MoveAccuracy = move.MoveAccuracy
+            };
         }
     }
 }

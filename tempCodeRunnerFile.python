@@ -1,0 +1,23 @@
+import yt_dlp
+
+def pobierz_pojedynczy_film(url_filmu):
+    print(f"Rozpoczynam pobieranie filmu z linku: {url_filmu}")
+    
+    ydl_opts = {
+        # Ścieżka zapisu (możesz zmienić według uznania)
+        'paths': {'home': r'C:\Users\Hubert\Desktop\Filmy_CDA'}, 
+        
+        # Nazwa pliku: tylko tytuł i rozszerzenie
+        'outtmpl': '%(title)s.%(ext)s',
+    }
+
+    with yt_dlp.YoutubeDL(ydl_opts) as ydl:
+        ydl.download([url_filmu])
+        
+    print("\nPobieranie zakończone!")
+
+if __name__ == "__main__":
+    # Wklej tutaj link do konkretnego filmu, np.:
+    link_do_filmu = "https://m.cda.pl/video/2006354762"
+    
+    pobierz_pojedynczy_film(link_do_filmu)
