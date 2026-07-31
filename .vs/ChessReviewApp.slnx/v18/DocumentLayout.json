@@ -86,8 +86,7 @@
               "RelativeToolTip": "ChessReviewApp.Server\\Services\\GameAnalysisService.cs",
               "ViewState": "AgIAAAkAAAAAAAAAAAAAADUAAAAdAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-31T11:16:31.872Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-31T11:16:31.872Z"
             },
             {
               "$type": "Document",
@@ -99,8 +98,7 @@
               "RelativeToolTip": "ChessReviewApp.Server\\Program.cs",
               "ViewState": "AgIAAB0AAAAAAAAAAAAIwD8AAAAKAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-31T11:18:28.321Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-31T11:18:28.321Z"
             },
             {
               "$type": "Document",
@@ -112,8 +110,7 @@
               "RelativeToolTip": "ChessReviewApp.Server\\secrets.json",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-07-31T11:18:27.308Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-31T11:18:27.308Z"
             },
             {
               "$type": "Document",
@@ -138,8 +135,7 @@
               "RelativeToolTip": "ChessReviewApp.Server\\Services\\GamesInDatabaseService.cs",
               "ViewState": "AgIAAAgAAAAAAAAAAAAQwCAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-31T11:16:31.407Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-31T11:16:31.407Z"
             },
             {
               "$type": "Document",
@@ -151,8 +147,7 @@
               "RelativeToolTip": "ChessReviewApp.Server\\Services\\GameAnalysisForBotService.cs",
               "ViewState": "AgIAAMYAAAAAAAAAAAAgwAoBAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-31T11:16:23.713Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-31T11:16:23.713Z"
             },
             {
               "$type": "Document",
@@ -164,8 +159,7 @@
               "RelativeToolTip": "ChessReviewApp.Server\\Models\\MoveData.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-31T11:16:20.386Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-31T11:16:20.386Z"
             },
             {
               "$type": "Document",
@@ -177,8 +171,7 @@
               "RelativeToolTip": "ChessReviewApp.Server\\Models\\MoveEvaluationDto.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-31T11:16:19.609Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-31T11:16:19.609Z"
             },
             {
               "$type": "Document",
@@ -190,8 +183,7 @@
               "RelativeToolTip": "ChessReviewApp.Server\\Models\\GameAnalysis.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-31T11:16:18.539Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-31T11:16:18.539Z"
             },
             {
               "$type": "Document",
@@ -203,8 +195,7 @@
               "RelativeToolTip": "ChessReviewApp.Server\\Models\\EngineMove.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-31T11:16:17.893Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-31T11:16:17.893Z"
             },
             {
               "$type": "Document",
@@ -216,8 +207,7 @@
               "RelativeToolTip": "ChessReviewApp.Server\\Models\\DetailedMoveEvaluationDto.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-31T11:16:17.185Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-31T11:16:17.185Z"
             },
             {
               "$type": "Document",
@@ -229,8 +219,7 @@
               "RelativeToolTip": "ChessReviewApp.Server\\Models\\AnalysisResultForBotDto.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-31T11:16:16.394Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-31T11:16:16.394Z"
             },
             {
               "$type": "Document",
@@ -242,8 +231,7 @@
               "RelativeToolTip": "ChessReviewApp.Server\\Models\\AnalysisRequestDto.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-31T11:16:15.484Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-31T11:16:15.484Z"
             },
             {
               "$type": "Document",
@@ -255,8 +243,7 @@
               "RelativeToolTip": "ChessReviewApp.Server\\Database\\AppDbContext.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-31T11:16:12.658Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-31T11:16:12.658Z"
             },
             {
               "$type": "Document",
@@ -268,8 +255,7 @@
               "RelativeToolTip": "ChessReviewApp.Server\\Controllers\\GameAnalysisController.cs",
               "ViewState": "AgIAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-31T11:16:06.241Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-31T11:16:06.241Z"
             },
             {
               "$type": "Document",
@@ -281,8 +267,7 @@
               "RelativeToolTip": "ChessReviewApp.Server\\Controllers\\AnalysisInDatabaseController.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-31T11:16:03.581Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-31T11:16:03.581Z"
             }
           ]
         }
